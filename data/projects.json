@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "move-it",
+    "title": "Move It",
+    "summary": "A responsive moving company website that walks visitors from service options to a quote request.",
+    "category": "Websites",
+    "stack": [
+      "HTML",
+      "CSS",
+      "Bootstrap"
+    ],
+    "details": "I put the quote action beside the introduction, then used a three-column service section and a photo carousel to show what a move involves.",
+    "image": "images/move-it.webp",
+    "alt": "Mover carrying boxes beside a family and a moving truck",
+    "live": "https://mubaseerahamed.github.io/Make-it-web/",
+    "source": "https://github.com/MubaseerAhamed/Make-it-web",
+    "featured": false,
+    "order": 1
+  },
+  {
+    "slug": "ding-dong",
+    "title": "Ding Dong",
+    "summary": "A playful landing page for a dog matchmaking app, with a tour of its features and plans.",
+    "category": "Websites",
+    "stack": [
+      "HTML",
+      "CSS",
+      "Bootstrap"
+    ],
+    "details": "The phone mockup sits beside the download buttons on wide screens. I used Bootstrap’s grid to stack the content on phones and make pricing plans easy to compare.",
+    "image": "images/ding-dong.webp",
+    "alt": "Ding Dong app illustration with a dog on a phone",
+    "live": "https://mubaseerahamed.github.io/DingDong-Web/",
+    "source": "https://github.com/MubaseerAhamed/DingDong-Web",
+    "featured": false,
+    "order": 2
+  },
+  {
+    "slug": "pong",
+    "title": "Pong Game",
+    "summary": "A browser arcade game with two paddles, a bouncing ball and a live scoreboard.",
+    "category": "Games",
+    "stack": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "details": "I split the court into two sides and kept the scores above the action. The game starts with a keypress so players have time to get ready.",
+    "image": "images/pong.webp",
+    "alt": "Illustrated Pong arcade cabinet",
+    "live": "https://mubaseerahamed.github.io/Pong-Game/",
+    "source": "https://github.com/MubaseerAhamed/Pong-Game",
+    "featured": false,
+    "order": 3
+  },
+  {
+    "slug": "calorie-calculator",
+    "title": "Calorie Calculator",
+    "summary": "A tool that estimates daily calorie needs from personal inputs and activity level.",
+    "category": "Tools",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "details": "I grouped the measurements with their units and used a dropdown to describe different activity levels. The calculation runs in the browser.",
+    "image": "images/calorie-calculator.webp",
+    "alt": "Illustrated calculator with a smiling display",
+    "live": "https://mubaseerahamed.github.io/Calorie-Calculator/",
+    "source": "https://github.com/MubaseerAhamed/Calorie-Calculator",
+    "featured": false,
+    "order": 4
+  }
+]

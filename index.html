@@ -1,282 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mediaqueries.css">
-</head>
-<body>
-    <nav id="desktop-nav">
-     <div class="logo"> Mubaseer Ahamed </div>
-     <div>
-        <ul class="nav-links">
-            <li><a href="#about"> About</a></li>
-            <li><a href="#experience"> Experience</a></li>
-            <li><a href="#projects"> Projects</a></li>
-            <li><a href="#contact"> Contact</a></li>
-        </ul>
-     </div>  
-  </nav>
-  <nav id="hamburger-nav">
-     <div class="logo"> Mubaseer Ahamed </div>
-     <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mubaseer Ahamed — Frontend Developer</title>
+    <meta
+      name="description"
+      content="Explore websites, games and tools by Mubaseer Ahamed, a frontend developer studying Information Technology at Sethu Institute of Technology."
+    />
+    <link rel="icon" href="favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="dm-sans.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="mediaqueries.css" />
+    <link rel="canonical" href="https://mubaseer-portfolio.vercel.app/" />
+    <meta property="og:title" content="Mubaseer Ahamed — Frontend Developer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mubaseer-portfolio.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://mubaseer-portfolio.vercel.app/images/social.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#profile"
+        ><img src="favicon.svg" width="42" height="42" alt="" />mubaseer</a
+      >
+      <button id="motion" aria-label="Pause motion" title="Pause motion">
+        Ⅱ
+      </button>
+      <button
+        id="menu"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      ></button>
+      <nav id="nav">
+        <a href="#projects">Work</a><a href="#about">About</a
+        ><a href="#experience">Experience</a><a href="#contact">Contact</a
+        ><a class="cell" href="https://github.com/MubaseerAhamed">GitHub ↗</a
+        ><a class="cell talk" href="form.html">Let’s talk</a>
+      </nav>
+    </header>
+    <main>
+      <section id="profile">
+        <div class="art" aria-hidden="true">
+          <img class="coin" src="images/coin.svg" alt="" /><img
+            class="browser"
+            src="images/browser.svg"
+            alt=""
+          /><img class="pointer" src="images/pointer.svg" alt="" /><img
+            class="globe"
+            src="images/globe.svg"
+            alt=""
+          />
+          <i>✦</i><i>✦</i><i>✦</i>
         </div>
-        <div class="menu-links">
-            <li><a href="#about" onclick="toggleMenu()"> About</a></li>
-            <li><a href="#experience" onclick="toggleMenu()"> Experience</a></li>
-            <li><a href="#projects" onclick="toggleMenu()"> Projects</a></li>
-            <li><a href="#contact" onclick="toggleMenu()"> Contact</a></li>
+        <div class="intro">
+          <h1><span>Mubaseer</span> <span>Ahamed</span></h1>
+          <p>
+            I’m a frontend developer. I build websites and web apps that make
+            everyday tasks easier.
+          </p>
+          <div class="controls">
+            <a class="stack" href="#projects"><span>View my work</span></a>
+            <form role="search">
+              <input
+                id="query"
+                type="search"
+                aria-label="Search projects"
+                placeholder="Search projects …"
+                autocomplete="off"
+              /><button aria-label="Show results">
+                <svg
+                  width="25"
+                  height="25"
+                  viewBox="0 0 25 25"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="10" cy="10" r="8" />
+                  <path d="m16 16 7 7" />
+                </svg>
+              </button>
+            </form>
+          </div>
+          <div class="github">
+            See my code on
+            <a href="https://github.com/MubaseerAhamed"
+              ><img
+                src="assests/github.png"
+                alt=""
+                width="19"
+                height="19"
+              />GitHub</a
+            >
+          </div>
         </div>
-     </div>
-  </nav>
-
-  <section id="profile">
-    <div class="section__pic-container">
-        <img src="assests/Picsart_25-07-07_17-15-03-950.png" alt="Mubaseer Ahamed profile picture">
-    </div>
-    <div class="section__text">
-        <p class="section__text__p1"> Hello, I'm</p>
-        <h1 class="title"> Mubaseer Ahamed</h1>
-        <p class="section__text__p2"> Frontend Developer</p>
-        <div class="btn-container">
-            <button class="btn btn-color-2" 
-            onclick="window.open('')">Download CV</button>
-            <button class="btn btn-color-1" onclick="window.location.href='#contact'">
-  Contact Info
-</button>
-
+      </section>
+      <div class="skills" tabindex="0" role="region" aria-label="Skills">
+        <div>
+          <span>React</span><span>JavaScript</span><span>Node.js</span
+          ><span>Python</span><span>Java</span><span>MySQL</span
+          ><span>MongoDB</span><span>Power BI</span><span>Git</span
+          ><span>Automation</span>
         </div>
-        <div id="socials-container">
-            <img src="./assests/linkedin.png" alt="linkedin profile" class="icon" onclick="location.href='https://www.linkedin.com/in/mubaseer-ahamed-a353b3299'"/>
-            <img src="./assests/github.png" alt="github profile" class="icon" onclick="location.href='https://github.com/MubaseerAhamed'"/>
-
+      </div>
+      <section id="projects" tabindex="-1">
+        <div class="workhead">
+          <h2>Selected work</h2>
+          <div id="filters" class="actions"></div>
         </div>
-    </div>
-  </section>
-  <section id="about">
-    <p class="section__text__p1">Get To Know More</p>
-    <h1 class="title">About Me</h1>
-    <div class="section-container"> 
-        <div class="section__pic-container">
-            <img src="" alt="profile picture" 
-            class="about-pic">
+        <div class="results">
+          <span role="status" id="count">Loading projects…</span
+          ><button hidden id="reset">Clear search & filters</button>
         </div>
-        <div class="about-details-container">
-            <div class="about-containers">
-                <div class="details-container">
-                    <img src="./assests/experience.png" alt="experience icon"
-                    class="icon"/>
-                    <h3>Experience</h3>
-                    <p> Fresher <br> Frontend Developement</p>
-                </div>
-                <div class="details-container">
-                      <img src="./assests/education.png" alt="education icon"
-                    class="icon"/>
-                    <h3>Education</h3>
-                    <p> B.Tech information Technology </p>
-                </div>
-            </div>
-            <div class="text-container">
-                <p> Hi, I’m Mubaseer Ahamed, a 3rd-year IT student passionate about exploring new technologies and diverse domains. While I enjoy learning across different fields, my main focus is Full-Stack Web Development, where I’m continuously building my skills with modern tools and frameworks. I love creating practical, user-friendly applications and am always eager to learn, experiment, and grow in my journey as a developer.</p>
-            </div>
+        <div id="cards"></div>
+      </section>
+      <section id="process">
+        <h2>How does an idea become a website?</h2>
+        <div class="track">
+          <span>Explore</span><span>Design</span><span>Build</span
+          ><span>Improve</span>
+          <svg
+            viewBox="0 0 320 340"
+            class="mascot"
+            aria-hidden="true"
+            stroke="black"
+            stroke-width="3"
+            fill="var(--yellow)"
+            stroke-linecap="round"
+          >
+            <path d="M128 319V204q32-38 64 0v115" />
+            <g transform="translate(130 212)">
+              <g class="arm arm0">
+                <path d="M-9 0Q-10 28-9 65h18Q7 30 9 0" />
+                <g transform="translate(0 64)">
+                  <g class="hand">
+                    <path d="M-9-2q0 36 3 62h17Q8 28 9-2" />
+                    <path
+                      fill="var(--pink)"
+                      d="M-6 60h17q7 19-6 20Q-7 82-6 60Z"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(190 212)">
+              <g class="arm arm1">
+                <path d="M-9 0Q-10 28-9 65h18Q7 30 9 0" />
+                <g transform="translate(0 64)">
+                  <g class="hand">
+                    <path d="M-9-2q0 36 3 62h17Q8 28 9-2" />
+                    <path
+                      fill="var(--pink)"
+                      d="M-6 60h17q7 19-6 20Q-7 82-6 60Z"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g class="head">
+              <path
+                fill="var(--pink)"
+                d="M160 4C92 4 63 55 103 94Q120 110 99 131C48 184 123 232 181 216C241 204 254 166 221 130Q204 111 222 92C257 54 225 4 160 4Z"
+              />
+              <g class="face">
+                <g fill="black" class="eyes">
+                  <circle cx="136" cy="168" r="3" />
+                  <circle cx="193" cy="168" r="3" />
+                </g>
+                <path d="M149 182q16 22 32 0" fill="none" stroke-width="4" />
+              </g>
+            </g>
+          </svg>
         </div>
-    </div>
-   <img src="./assests/arrow.png"
-     alt="Arrow icon"
-     class="icon arrow"
-     onclick="location.href='index.html#experience'" />
-
-  </section>
-  <section id="experience">
-    <p class="section__text__p1"> Explore My</p>
-    <h1 class="title">Experience</h1>
-    <div class="experience-details-container">
-        <div class="about-containers">
-            <div class="details-container">
-                <h2 class="experience-sub-title">Frontend Development</h2>
-                <div class="article-container">
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>HTML</h3>
-                            <p>Experienced</p>
-                        </div>
-                    </article>
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>CSS</h3>
-                            <p>Experienced</p>
-                        </div>
-                    </article>
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>JavaScript</h3>
-                            <p>Intermediate</p>
-                        </div>
-                    </article>
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>TypeScript</h3>
-                            <p>Basic</p>
-                        </div>
-                    </article>
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>Material UI</h3>
-                            <p>Basic</p>
-                        </div>
-                    </article>
-                    
-                </div>
-            </div>
-               <div class="details-container">
-                <h2 class="experience-sub-title">Backend Development</h2>
-                <div class="article-container">
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>PostgreSQL</h3>
-                            <p>Basic</p>
-                        </div>
-                    </article>
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>Node Js</h3>
-                            <p>Basic</p>
-                        </div>
-                    </article>
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>React</h3>
-                            <p>Basic</p>
-                        </div>
-                    </article>
-                    <article>
-                        <img src="./assests/checkmark.png" alt="experience icon" class="icon">
-                        <div>
-                            <h3>Git</h3>
-                            <p>Basic</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-                    </article>
-                </div>
-            </div>
+        <p>I sketch, build, test and refine.</p>
+        <a class="stack" href="#projects"><span>See my work</span></a>
+      </section>
+      <section id="about">
+        <div class="portrait">
+          <img
+            loading="lazy"
+            src="images/portrait.webp"
+            width="840"
+            height="840"
+            alt="Mubaseer Ahamed in a blue striped shirt outdoors"
+          />
         </div>
-    </div>
-  <img src="./assests/arrow.png"
-     alt="Arrow icon"
-     class="icon arrow"
-     onclick="location.href='index.html#projects'"
-/>
-  </section>
-  <section id="projects">
-    <p class="section__text__p1"> Browse My Recent </p>
-    <h1 class="title"> Project</h1>
-    <div class="experience-details-container">
-        <div class="about-containers">
-        <div class="details-container color-container ">
-            <div class="article-container">
-                <img src="./assests/ChatGPT Image Aug 10, 2025, 04_04_43 PM.png" alt="project-1" class="project-img">
-            </div>
-            <h2 class="experience-sub-title project-title"> Move It</h2>
-            <div class="btn-container">
-                <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/MubaseerAhamed'">
-                    Github
-                </button>
-                  <button class="btn btn-color-2 project-btn" onclick="location.href='https://mubaseerahamed.github.io/Make-it-web/'">
-                    Live Demo
-                </button>
-            </div>
+        <div class="bio">
+          <h2>About me</h2>
+          <p>
+            I’m Mubaseer, a final-year B.Tech Information Technology student at
+            Sethu Institute of Technology.
+          </p>
+          <p>
+            I like working on the parts of a website you can feel, from a button
+            that responds to a tap to a layout that works on a small screen. I’m
+            also exploring full-stack development.
+          </p>
+          <dl>
+            <dt>Frontend</dt>
+            <dd>HTML, CSS, JavaScript, React</dd>
+            <dt>Backend</dt>
+            <dd>Node.js, Python, Java, MySQL, MongoDB</dd>
+            <dt>Tools</dt>
+            <dd>Git, Power BI, Automation</dd>
+          </dl>
+          <a class="solid" href="form.html">Contact me ↗</a>
         </div>
-        <div class="details-container color-container ">
-            <div class="article-container">
-                <img src="./assests/ChatGPT Image Aug 10, 2025, 07_54_18 PM.png" alt="project-2" class="project-img">
-            </div>
-            <h2 class="experience-sub-title project-title">Ding Dong </h2>
-            <div class="btn-container">
-                <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/MubaseerAhamed'">
-                    Github
-                </button>
-                  <button class="btn btn-color-2 project-btn" onclick="location.href='https://mubaseerahamed.github.io/DingDong-Web/'">
-                    Live Demo
-                </button>
-            </div>
-        </div><div class="details-container color-container ">
-            <div class="article-container">
-                <img src="assests/ChatGPT Image Aug 27, 2025, 02_39_11 PM.png" alt="project-3" class="project-img">
-            </div>
-            <h2 class="experience-sub-title project-title">Pong Game</h2>
-            <div class="btn-container">
-                <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/MubaseerAhamed'">
-                    Github
-                </button>
-                  <button class="btn btn-color-2 project-btn" onclick="location.href='https://mubaseerahamed.github.io/Pong-Game/'">
-                    Live Demo
-                </button>
-            </div>
+      </section>
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="timeline">
+          <details open>
+            <summary>Cognifyz Technologies</summary>
+            <p>Power BI · September–October 2025</p>
+            <p>
+              I prepared data for analysis and built Power BI dashboards to help
+              people compare results across categories.
+            </p>
+          </details>
+          <details>
+            <summary>NextChaptrs</summary>
+            <p>Website development & digital marketing</p>
+            <p>
+              I worked on website development, search engine optimization (SEO)
+              and digital marketing to support lead generation.
+            </p>
+          </details>
         </div>
-    </div>
-    </div>
-     <img src="./assests/arrow.png"
-     alt="Arrow icon"
-     class="icon arrow"
-     onclick="location.href='index.html#contact'"
-/>
-  </section>
-  <section id="contact">
-    <p class="section__text__p1">Get in Touch</p>
-    <h1 class="title">Contact Me</h1>
-    <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-            <img src="./assests/email.png" 
-            alt="email icon" 
-            class="icon contact-icon email-icon"/>
-            <p><a href="mailto:mubaseer213@gmail.com">mubaseer213@gmail.com</a></p>
+      </section>
+      <section id="contact">
+        <div>
+          <h2>Let’s talk</h2>
+          <a class="solid" href="form.html">Send a message ↗</a>
         </div>
-        <div class="contact-info-container">
-            <img src="./assests/linkedin.png"
-             alt="Linkedin icon" 
-             class="icon contact-icon">
-            <p><a href="https://www.linkedin.com/in/mubaseer-ahamed-a353b3299/">LinkedIn</a></p>
-        </div>
-         <div class="contact-info-container">
-            <img src="./assests/phone-call.png"
-             alt="phone icon" 
-             class="icon contact-icon">
-            <p style="font-weight: 500;">+91 9150394669</p>
-        </div>
-    </div>
-  </section>
-  <footer>
-    <nav>
-        <div class="nav-links-container">
-        <ul class="nav-links">
-            <li><a href="#profile">Home</a></li>
-            <li><a href="#about"> About</a></li>
-            <li><a href="#experience"> Experience</a></li>
-            <li><a href="#projects"> Projects</a></li>
-            <li><a href="#contact"> Contact</a></li>
-        </ul>
-        </div>
-    </nav>
-    <p>Copyright &#169; 2025 Mubaseer Ahamed. All Rights Reserved.</p>
-  </footer>
-    <script src="script.js"></script>
-    
-</body>
+        <svg
+          viewBox="0 0 260 204"
+          width="260"
+          aria-hidden="true"
+          stroke="black"
+          stroke-width="3"
+          stroke-linejoin="round"
+        >
+          <path fill="var(--orange)" d="M20 92 126 6 240 92v108H20Z" />
+          <g class="letter">
+            <rect x="44" y="34" width="172" height="143" fill="white" />
+            <path d="M72 63h94M72 80h116M72 97h75" />
+          </g>
+          <path fill="var(--purple)" d="m20 92 110 58 110-58v108H20Z" />
+          <path fill="var(--yellow)" d="m20 200 110-68 110 68Z" />
+        </svg>
+      </section>
+    </main>
+    <footer>
+      <div class="actions">
+        <a href="mailto:mubaseer213@gmail.com">mubaseer213@gmail.com</a
+        ><button id="copy">Copy email</button
+        ><span role="status" id="notice"></span>
+      </div>
+      <div class="actions">
+        <a href="https://github.com/MubaseerAhamed">GitHub ↗</a
+        ><a href="https://www.linkedin.com/in/mubaseer-ahamed-a353b3299/"
+          >LinkedIn ↗</a
+        ><a href="manage/">Manage projects</a
+        ><a href="#profile">Back to top ↑</a>
+      </div>
+    </footer>
+    <script type="module" src="script.js"></script>
+  </body>
 </html>
-
