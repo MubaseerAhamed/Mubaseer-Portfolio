@@ -1,0 +1,117 @@
+body {
+  background: var(--gray);
+}
+.back {
+  margin: 0 3vw 0 auto;
+}
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 44px 5vw;
+}
+.contactpage {
+  background: var(--pink);
+}
+.contactpage main {
+  max-width: 740px;
+}
+h1 {
+  font-size: clamp(40px, 6vw, 82px);
+  margin: 0 0 28px;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+p {
+  margin: 14px 0;
+}
+label {
+  display: block;
+  margin: 20px 0;
+}
+input:not([type="checkbox"]),
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  background: white;
+  border: var(--rule);
+  border-radius: 4px;
+  padding: 10px;
+  margin-top: 6px;
+}
+input:focus,
+textarea:focus {
+  box-shadow: 4px 4px black;
+}
+input[type="checkbox"] {
+  width: 44px;
+  height: 44px;
+  vertical-align: middle;
+}
+section {
+  padding: 36px 0;
+}
+li {
+  margin: 14px 0;
+}
+ol {
+  padding-left: 22px;
+}
+.draft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 375px);
+  gap: 44px;
+}
+aside {
+  align-self: start;
+  position: sticky;
+  top: 100px;
+}
+#preview {
+  margin: 20px auto;
+  max-width: 375px;
+}
+#preview .card {
+  padding: 20px;
+  font-size: 16px;
+  animation: none;
+}
+#preview .cover {
+  margin: auto;
+  width: 75%;
+}
+#preview p {
+  margin: 0;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#alert:not(:empty),
+#issue:not(:empty) {
+  background: var(--yellow);
+  padding: 12px;
+  margin: 12px 0;
+}
+@media (max-width: 860px) {
+  .draft {
+    display: block;
+  }
+  aside {
+    margin-top: 36px;
+    position: static;
+  }
+}
+@media (max-width: 440px) {
+  .back {
+    font-size: 15px;
+  }
+}
+
+input,
+textarea,
+button,
+a {
+  scroll-margin-block: 100px 16px;
+}
