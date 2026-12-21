@@ -16,6 +16,7 @@ for (const f of new Set([
   "form.html",
   "404.html",
   "script.js",
+  "theme.js",
   "style.css",
   "projects.mjs",
   "data/projects.json",

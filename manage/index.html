@@ -1,24 +1,47 @@
+<link href="/admin?action=styles" rel="stylesheet" />
+<div class="row mast">
+  <a class="brand" href="/admin"
+    ><img src="/favicon.svg" width="44" alt="" />Portfolio Manager</a
+  ><span>Mubaseer Ahamed</span
+  ><a
+    href="https://mubaseer-portfolio.vercel.app/"
+    target="_blank"
+    rel="noopener"
+    >View Live Website ↗</a
+  ><button id="logout">Log out</button>
+</div>
 <div class="row">
   <h1>Projects</h1>
-  <button id="logout">Log out</button>
+  <button id="new" disabled>Add New Project</button>
 </div>
 <p id="status" role="status">Loading projects…</p>
 <div id="controls" hidden>
+  <div id="stats"></div>
   <div class="actions">
-    <button id="new">Add project</button
-    ><button id="publish" class="gold">Publish saved list</button
+    <input
+      type="search"
+      id="search"
+      placeholder="Search projects"
+      aria-label="Search projects"
+    /><button id="publish" class="gold">Publish Changes</button
     ><button id="discard">Discard draft</button>
   </div>
   <p>
     Drafts stay in this tab until you publish, discard or log out. Publishing
-    submits the entire saved list to GitHub.
+    submits the entire saved list.
   </p>
-  <div class="grid">
+  <div class="workspace">
     <div id="entries"></div>
     <div>
       <form id="edit" hidden>
+        <h2 id="heading"></h2>
         <label>Project title<input name="title" type="text" required /></label
-        ><label>Category<input name="category" type="text" required /></label
+        ><label
+          >Category<input
+            list="categories"
+            name="category"
+            type="text"
+            required /></label
         ><label
           >Summary<textarea rows="4" required name="summary"></textarea></label
         ><label>Details<textarea rows="4" name="details"></textarea></label
@@ -27,12 +50,15 @@
             name="stack"
             type="text"
             required /></label
+        ><datalist id="categories"></datalist
+        ><select aria-label="Add technology" id="tech">
+          <option value="">Add technology…</option></select
         ><label>Completion date<input name="date" type="date" /></label
         ><label>Live demo URL<input name="live" type="url" /></label
         ><label>GitHub URL<input name="source" type="url" /></label
         ><label>Thumbnail description<input name="alt" type="text" /></label>
-        <label
-          >Thumbnail (2 MB maximum)<input
+        <img id="thumb" alt="Thumbnail preview" hidden /><label id="drop"
+          >Drop a thumbnail here or choose a file (2 MB maximum)<input
             type="file"
             accept="image/png,image/jpeg,image/webp"
             id="upload"
@@ -52,4 +78,12 @@
     </div>
   </div>
 </div>
+<dialog id="review">
+  <h2>Review changes</h2>
+  <div id="changes"></div>
+  <div class="actions">
+    <button id="confirm" class="gold">Confirm publication</button
+    ><button id="back">Cancel</button>
+  </div>
+</dialog>
 <script type="module" src="/admin?action=editor"></script>

@@ -44,7 +44,7 @@ function home() {
     nav = get("nav");
   function toggle(open) {
     menu.setAttribute("aria-expanded", String(open));
-    if (open) nav.querySelector("a").focus();
+    if (open) nav.querySelector("a").focus({ preventScroll: true });
   }
   menu.onclick = () => toggle(menu.getAttribute("aria-expanded") !== "true");
   document.addEventListener("keydown", (e) => {
@@ -67,7 +67,10 @@ function home() {
       .filter(
         (a) =>
           get(a.hash.slice(1)).getBoundingClientRect().top <=
-          innerHeight * 0.36,
+          Math.max(
+            document.querySelector("header").offsetHeight + 24,
+            innerHeight * 0.36,
+          ),
       )
       .pop();
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2)
@@ -77,6 +80,8 @@ function home() {
       else a.removeAttribute("aria-current");
   }
   active();
+  addEventListener("hashchange", active);
+  new ResizeObserver(active).observe(document.body);
   addEventListener("scroll", active, { passive: true });
   document.querySelectorAll("[data-in]").forEach(reveal);
   const list = get("list"),

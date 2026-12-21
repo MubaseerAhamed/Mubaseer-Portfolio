@@ -1,0 +1,6 @@
+manage/
+Manage-My-Portfolio.cmd
+local.mjs
+test.mjs
+.qa*
+assests/

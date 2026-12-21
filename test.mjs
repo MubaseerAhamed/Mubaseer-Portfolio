@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { handler, thumbnail } from "./api/admin.js";
+import { handler, thumbnail } from "./manage/admin.js";
 import sharp from "sharp";
 test("local authentication, authorization, conflicts and session revocation", async (t) => {
   const origin = "http://127.0.0.1:4173",
@@ -68,7 +68,12 @@ test("local authentication, authorization, conflicts and session revocation", as
       (await run(action, action === "editor" ? "GET" : "POST")).statusCode,
       401,
     );
-  assert.equal((await run("login", "POST", { code: "test" })).statusCode, 303);
+  assert.equal((await run("login", "POST", { code: "test" })).statusCode, 403);
+  assert.equal((await run("login", "POST", { code: "test" })).statusCode, 401);
+  local.code = "next";
+  id = 194363063;
+  assert.equal((await run("login", "POST", { code: "next" })).statusCode, 303);
+  id = 1;
   assert.equal((await run("publish", "POST")).statusCode, 403);
   id = 194363063;
   assert.equal((await run("publish", "POST")).statusCode, 403);
