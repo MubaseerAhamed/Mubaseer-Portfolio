@@ -1,4 +1,4 @@
-const root = new URL("./", import.meta.url);
+﻿const root = new URL("./", import.meta.url);
 export const fallback = "images/fallback.svg";
 export const url = (path) => new URL(path, root).href;
 export function problem(p) {
@@ -30,6 +30,8 @@ export function problem(p) {
     )
   )
     return "Use a local image such as images/demo.webp.";
+  if (p.source && !/^https:\/\/github\.com\/[^/]+\/[^/]+/i.test(p.source))
+    return "Use a GitHub repository URL.";
   if (p.image && !p.alt?.trim())
     return "Describe the image for screen readers.";
   for (const key of ["live", "source"])
@@ -49,11 +51,24 @@ export function problem(p) {
     }
 }
 export function validate(list) {
-  if (!Array.isArray(list)) throw Error("Expected a list.");
+  if (!Array.isArray(list) || list.length > 150)
+    throw Error("Expected a list.");
   const seen = new Set();
   let featured = false;
   for (const p of list) {
     const issue = problem(p);
+    if (
+      Object.keys(p).some(
+        (k) =>
+          !"title category summary slug stack image alt details date featured order live source"
+            .split(" ")
+            .includes(k),
+      ) ||
+      (p.date && !/^\d{4}-\d\d-\d\d$/.test(p.date)) ||
+      JSON.stringify(p).length > 9000 ||
+      (p.image && !p.image.startsWith("images/"))
+    )
+      throw Error("Invalid project fields");
     if (issue) throw Error(issue);
     if (seen.has(p.slug) || seen.has(p.order))
       throw Error("Duplicate slug or order.");
@@ -106,6 +121,7 @@ function details(p, trigger) {
   );
   d.append(
     head,
+    el("p", p.category + (p.date ? " · " + p.date : "")),
     el("p", p.details || p.summary),
     el("p", p.stack.join(" · ")),
     links(p),

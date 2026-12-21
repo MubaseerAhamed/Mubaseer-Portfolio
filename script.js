@@ -1,135 +1,152 @@
-import { load, card, el, action } from "./projects.mjs";
-const $ = (s) => document.querySelector(s);
-const menu = $("#menu"),
-  nav = $("nav"),
-  motion = $("#motion"),
-  skills = $(".skills"),
-  pref = matchMedia("(prefers-reduced-motion:reduce)");
-function toggleMenu(open) {
-  menu.setAttribute("aria-expanded", open);
-  if (!open && nav.contains(document.activeElement)) menu.focus();
+import { load, card } from "./projects.mjs";
+const get = (id) => document.getElementById(id);
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const direction = {
+  left: "translateX(-62px)",
+  right: "translateX(62px)",
+  up: "translateY(52px)",
+};
+const observer =
+  "IntersectionObserver" in window &&
+  new IntersectionObserver(
+    (entries) => {
+      for (const e of entries)
+        if (e.intersectionRatio >= 0.15) {
+          const node = e.target;
+          observer.unobserve(node);
+          node.style.opacity = "";
+          if (!motion.matches)
+            node.animate(
+              [
+                { opacity: 0, transform: direction[node.dataset.in] || "none" },
+                { opacity: 1, transform: "none" },
+              ],
+              { duration: 1200, easing: "cubic-bezier(.22,1,.36,1)" },
+            );
+        }
+    },
+    { threshold: 0.15 },
+  );
+function reveal(node) {
+  if (
+    !observer ||
+    motion.matches ||
+    !node.animate ||
+    node.offsetHeight > innerHeight * 4
+  )
+    return;
+  observer.observe(node);
+  node.style.opacity = 0;
 }
-menu.onclick = () => toggleMenu(menu.getAttribute("aria-expanded") !== "true");
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-    toggleMenu(false);
-    menu.focus();
+function home() {
+  get("year").textContent = new Date().getFullYear();
+  const menu = get("menu"),
+    nav = get("nav");
+  function toggle(open) {
+    menu.setAttribute("aria-expanded", String(open));
+    if (open) nav.querySelector("a").focus();
   }
-});
-document.addEventListener("click", (e) => {
-  if (e.target !== menu && menu.getAttribute("aria-expanded") === "true")
-    toggleMenu(false);
-});
-document.addEventListener("focusin", (e) => {
-  if (!e.target.closest("header")) toggleMenu(false);
-});
-matchMedia("(min-width:1024px)").onchange = () => toggleMenu(false);
-let clone = skills.firstElementChild.cloneNode(true);
-clone.setAttribute("aria-hidden", "true");
-skills.append(clone);
-function setMotion(pause) {
-  document.body.classList.toggle("paused", pause);
-  document.body.classList.toggle("motion-enabled", !pause);
-  motion.textContent = pause ? "▶" : "Ⅱ";
-  motion.title = pause ? "Resume motion" : "Pause motion";
-  motion.setAttribute("aria-label", motion.title);
-}
-setMotion(pref.matches);
-pref.onchange = () => setMotion(pref.matches);
-motion.onclick = () => setMotion(!document.body.classList.contains("paused"));
-const observer = new IntersectionObserver((entries) =>
-  entries.forEach(({ target, isIntersecting }) => {
-    target.classList.toggle("offscreen", !isIntersecting);
-    if (isIntersecting) target.classList.add("seen");
-  }),
-);
-document.querySelectorAll("section,.skills").forEach((section) => {
-  if (["about", "experience", "contact"].includes(section.id))
-    section.classList.add("reveal");
-  observer.observe(section);
-});
-const input = $("#query"),
-  filters = $("#filters"),
-  cards = $("#cards"),
-  reset = $("#reset");
-let all = [],
-  category = null;
-function draw() {
-  let q = input.value.trim().toLowerCase();
-  let matches = all
-    .filter(
-      (p) =>
-        (!category || category === p.category) &&
-        [p.title, p.category, p.summary, p.details, ...p.stack]
-          .join(" ")
-          .toLowerCase()
-          .includes(q),
-    )
-    .sort((a, b) => Number(b.featured) - Number(a.featured));
-  reset.hidden = !category && !q;
-  $("#count").textContent =
-    matches.length +
-    " project" +
-    (matches.length === 1 ? "" : "s") +
-    (q ? " matching “" + input.value.trim() + "”" : "");
-  cards.replaceChildren(...matches.map((p) => card(p)));
-  if (!matches.length)
-    cards.append(
-      el(
-        "p",
-        all.length
-          ? "Try a different skill or clear the filters."
-          : "No projects yet. Check back soon.",
-        "empty",
-      ),
+  menu.onclick = () => toggle(menu.getAttribute("aria-expanded") !== "true");
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  for (const type of ["click", "focusin"])
+    document.addEventListener(type, (e) => {
+      if (
+        !menu.contains(e.target) &&
+        (!nav.contains(e.target) || type === "click")
+      )
+        toggle(false);
+    });
+  const links = [...nav.children];
+  function active() {
+    let current = links
+      .filter(
+        (a) =>
+          get(a.hash.slice(1)).getBoundingClientRect().top <=
+          innerHeight * 0.36,
+      )
+      .pop();
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2)
+      current = links.at(-1);
+    for (const a of links)
+      if (a === current) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+  }
+  active();
+  addEventListener("scroll", active, { passive: true });
+  document.querySelectorAll("[data-in]").forEach(reveal);
+  const list = get("list"),
+    query = get("query"),
+    category = get("category");
+  load()
+    .then((items) => {
+      items.sort((a, b) => Number(b.featured) - Number(a.featured));
+      for (const name of new Set(items.map((p) => p.category)))
+        category.add(new Option(name, name));
+      function render(animate) {
+        const visible = items.filter(
+          (p) =>
+            (!category.value || p.category === category.value) &&
+            [p.title, p.summary, p.category, ...p.stack]
+              .join(" ")
+              .toLowerCase()
+              .includes(query.value.trim().toLowerCase()),
+        );
+        list.replaceChildren(...visible.map((p) => card(p)));
+        if (animate)
+          for (const n of list.children) {
+            n.dataset.in = "up";
+            reveal(n);
+          }
+        get("result").textContent = visible.length
+          ? ""
+          : "No projects found. Try another category or search term.";
+      }
+      render(true);
+      query.oninput = category.onchange = () => render(false);
+      if (location.hash && get(location.hash.slice(1)))
+        get(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
+    })
+    .catch(
+      () =>
+        (get("result").textContent =
+          "Unable to load projects. Please refresh to try again."),
     );
 }
-function choose(cat) {
-  category = cat;
-  for (const b of filters.children)
-    b.setAttribute("aria-pressed", b.dataset.category === (cat || ""));
-  draw();
-}
-async function init() {
-  try {
-    all = await load();
-    filters.replaceChildren();
-    for (const cat of [null, ...new Set(all.map((p) => p.category))]) {
-      const b = action(cat || "All", () => choose(cat));
-      b.dataset.category = cat || "";
-      filters.append(b);
+if (get("menu")) home();
+const form = document.querySelector("form");
+if (form)
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const button = form.querySelector("button"),
+      status = form.querySelector("p");
+    if (button.disabled) return;
+    for (const input of form.querySelectorAll("input,textarea"))
+      if (!input.value.trim()) {
+        status.textContent = "Please complete every field.";
+        input.focus();
+        return;
+      }
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const r = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!r.ok) throw Error();
+      form.reset();
+      status.textContent = "Thank you! Your message was sent.";
+    } catch {
+      status.textContent =
+        "Could not confirm delivery. Please try again or use the email link.";
+    } finally {
+      button.disabled = false;
     }
-    choose(null);
-    input.oninput = draw;
-  } catch {
-    $("#count").textContent = "Projects are unavailable.";
-    const a = el("a", "Visit my GitHub");
-    a.href = "https://github.com/MubaseerAhamed";
-    filters.replaceChildren(action("Retry", init), a);
-  }
-}
-init();
-reset.onclick = () => {
-  input.value = "";
-  choose(null);
-  filters.firstChild.focus();
-};
-$(".controls form").onsubmit = (e) => {
-  e.preventDefault();
-  location.hash = "projects";
-  $("#projects").focus();
-  $("#projects").scrollIntoView();
-};
-$("#copy").onclick = async () => {
-  const address = $("footer a");
-  try {
-    await navigator.clipboard.writeText(address.textContent);
-    $("#notice").textContent = "Email copied";
-  } catch {
-    const r = document.createRange();
-    r.selectNodeContents(address);
-    getSelection().removeAllRanges();
-    getSelection().addRange(r);
-    $("#notice").textContent = "Email selected. Copy it manually.";
-  }
-};
+  };

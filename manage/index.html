@@ -1,156 +1,55 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Manage projects — Mubaseer Ahamed</title>
-    <meta
-      name="description"
-      content="Draft portfolio updates on this device."
-    />
-    <link rel="icon" href="../favicon.svg" />
-    <link
-      rel="preload"
-      as="font"
-      href="../dm-sans.woff2"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="../mediaqueries.css" />
-    <meta name="robots" content="noindex,nofollow" />
-    <link rel="stylesheet" href="../forms.css" />
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="../"
-        ><img src="../favicon.svg" width="42" height="42" alt="" />mubaseer</a
-      ><a class="back" href="../#projects">← Work</a>
-    </header>
-    <main class="editor">
-      <h1>Manage projects</h1>
-      <p>
-        Public drafting tool. Drafts stay in this browser on this device. Only
-        authorized GitHub contributors can publish changes. Don’t enter private
-        information.
-      </p>
-      <p id="state" role="status">Loading projects…</p>
-      <div id="alert" role="alert"></div>
-      <div class="actions">
-        <button id="backup">Download draft backup</button
-        ><button id="refresh">Refresh & reset</button>
-      </div>
-      <div id="workspace" hidden>
-        <section>
-          <div class="row">
-            <h2>Project order</h2>
-            <div class="actions">
-              <button id="undo">Undo</button
-              ><button id="add" class="solid">Add project</button>
-            </div>
-          </div>
-          <p>
-            A featured project appears first on the website. The rest follow the
-            order below.
-          </p>
-          <ol></ol>
-        </section>
-        <section class="draft">
-          <form novalidate>
-            <h2 id="heading">New project</h2>
-            <label>Project title<input name="title" /></label
-            ><label>Summary<textarea name="summary" rows="3"></textarea></label
-            ><label>Category<input name="category" /></label
-            ><label>Skills, separated by commas<input name="stack" /></label
-            ><label
-              >Case study (optional)<textarea
-                name="details"
-                rows="3"
-              ></textarea></label
-            ><label>Demo URL (optional, HTTPS)<input name="live" /></label
-            ><label>Source URL (optional, HTTPS)<input name="source" /></label
-            ><label
-              >Image path (optional, e.g. images/example.webp)<input
-                name="image" /></label
-            ><label
-              >Image description (required with an image)<input name="alt"
-            /></label>
-            <label
-              >Optional image file<input
-                type="file"
-                id="file"
-                accept="image/png,image/jpeg,image/webp"
-            /></label>
-            <p>
-              Pick an image after entering the title. Only the path is saved.
-              Download the WebP now and upload it before publishing. Leave the
-              path empty for the automatic illustration.
-            </p>
-            <a class="outline" id="webp" hidden>Download WebP</a>
-            <label
-              ><input type="checkbox" name="featured" /> Feature this project
-              instead of any previous selection</label
-            >
-            <p role="alert" id="issue"></p>
-            <div class="actions">
-              <button class="solid">Save to draft list</button
-              ><button type="button" id="cancel">Discard form</button>
-            </div>
-          </form>
-          <aside>
-            <h3>Mobile preview</h3>
-            <div id="preview"></div>
-          </aside>
-        </section>
-        <section>
-          <h2>Export & review</h2>
-          <p>
-            Check for pending commits or pull requests before replacing the
-            file. Refreshing this page can’t detect every unpublished GitHub
-            change.
-          </p>
-          <div class="actions">
-            <button id="copy" class="solid">Copy updated projects</button
-            ><button id="download">Download JSON</button>
-          </div>
-          <p id="result" role="status"></p>
-          <textarea
-            id="output"
-            readonly
-            hidden
-            aria-label="Updated projects JSON"
-            rows="8"
-          ></textarea>
-          <ol>
-            <li>
-              For a new image,
-              <a
-                href="https://github.com/MubaseerAhamed/Mubaseer-Portfolio/upload/feature/portfolio-v2/images"
-                target="_blank"
-                rel="noopener"
-                >upload the WebP on GitHub ↗</a
-              >
-              to the images directory first. Keep its filename.
-            </li>
-            <li>
-              <a
-                href="https://github.com/MubaseerAhamed/Mubaseer-Portfolio/edit/feature/portfolio-v2/data/projects.json"
-                target="_blank"
-                rel="noopener"
-                >Open GitHub editor ↗</a
-              >
-              on <strong>feature/portfolio-v2</strong>. Select all with Ctrl+A
-              and paste with Ctrl+V.
-            </li>
-            <li>
-              Review the diff. If anyone else’s edits disappear, cancel and
-              reconcile them first. Commit to the review branch or create a pull
-              request. Check the Vercel preview before approving a release.
-            </li>
-          </ol>
-        </section>
-      </div>
-    </main>
-    <script type="module" src="editor.js"></script>
-  </body>
-</html>
+<div class="row">
+  <h1>Projects</h1>
+  <button id="logout">Log out</button>
+</div>
+<p id="status" role="status">Loading projects…</p>
+<div id="controls" hidden>
+  <div class="actions">
+    <button id="new">Add project</button
+    ><button id="publish" class="gold">Publish saved list</button
+    ><button id="discard">Discard draft</button>
+  </div>
+  <p>
+    Drafts stay in this tab until you publish, discard or log out. Publishing
+    submits the entire saved list to GitHub.
+  </p>
+  <div class="grid">
+    <div id="entries"></div>
+    <div>
+      <form id="edit" hidden>
+        <label>Project title<input name="title" type="text" required /></label
+        ><label>Category<input name="category" type="text" required /></label
+        ><label
+          >Summary<textarea rows="4" required name="summary"></textarea></label
+        ><label>Details<textarea rows="4" name="details"></textarea></label
+        ><label
+          >Technologies, separated by commas<input
+            name="stack"
+            type="text"
+            required /></label
+        ><label>Completion date<input name="date" type="date" /></label
+        ><label>Live demo URL<input name="live" type="url" /></label
+        ><label>GitHub URL<input name="source" type="url" /></label
+        ><label>Thumbnail description<input name="alt" type="text" /></label>
+        <label
+          >Thumbnail (2 MB maximum)<input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            id="upload"
+        /></label>
+        <label
+          ><input type="checkbox" name="featured" /> Feature this project
+          first</label
+        >
+        <div class="actions">
+          <button>Save draft</button
+          ><button type="button" id="preview">Preview</button
+          ><button type="button" id="cancel">Cancel</button>
+        </div>
+        <p role="alert" id="error"></p>
+      </form>
+      <div id="sample"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/admin?action=editor"></script>

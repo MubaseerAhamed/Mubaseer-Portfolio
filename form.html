@@ -3,91 +3,67 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Contact Mubaseer Ahamed</title>
-    <meta
-      name="description"
-      content="Send Mubaseer a message about a project or opportunity."
-    />
-    <link rel="icon" href="favicon.svg" />
+    <link rel="icon" href="/favicon.svg" />
     <link
       rel="preload"
+      href="/dm-sans.woff2"
       as="font"
-      href="dm-sans.woff2"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Contact Mubaseer Ahamed</title>
     <link
       rel="canonical"
       href="https://mubaseer-portfolio.vercel.app/form.html"
     />
-    <link rel="stylesheet" href="forms.css" />
+    <meta
+      name="description"
+      content="Contact Mubaseer Ahamed about web development projects and opportunities."
+    />
+    <script type="module" src="/script.js"></script>
   </head>
-  <body class="contactpage">
-    <header>
-      <a class="brand" href="./"
-        ><img src="favicon.svg" width="42" height="42" alt="" />mubaseer</a
-      ><a class="back" href="./#contact">← Home</a>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="/#profile"
+        ><img width="44" height="44" src="/favicon.svg" alt="" /><span
+          >Mubaseer Ahamed<small>IT Student &amp; Web Developer</small></span
+        ></a
+      >
     </header>
-    <main>
-      <h1>Let’s talk</h1>
+    <main class="wrap split">
+      <div>
+        <h1>Let's Build Something Together.</h1>
+        <p>
+          Have an opportunity, project or idea in mind? I'd love to hear from
+          you.
+        </p>
+        <a href="mailto:mubaseer213@gmail.com">mubaseer213@gmail.com</a>
+      </div>
       <form action="https://formspree.io/f/movlygqv" method="post">
         <label
-          >Your name<input
-            required
+          >Name<input
             name="name"
-            autocomplete="name"
-            pattern=".*\S.*"
-        /></label>
-        <label
-          >Email address<input
             required
+            maxlength="100"
+            autocomplete="name" /></label
+        ><label
+          >Email address<input
             type="email"
             name="email"
-            autocomplete="email"
-        /></label>
-        <label
-          >Message<textarea rows="5" name="message" required></textarea>
-        </label>
-        <button class="solid">Send message ↗</button>
+            required
+            autocomplete="email" /></label
+        ><label>Subject<input name="subject" required maxlength="180" /></label
+        ><label
+          >Message<textarea
+            name="message"
+            rows="6"
+            required
+            maxlength="5000"
+          ></textarea></label
+        ><button>Send Message</button>
         <p role="status"></p>
       </form>
-      <p>
-        Or email
-        <a href="mailto:mubaseer213@gmail.com">mubaseer213@gmail.com</a>
-      </p>
     </main>
-    <script type="module">
-      const form = document.querySelector("form"),
-        button = form.querySelector("button"),
-        status = form.querySelector("p");
-      form.onsubmit = async (e) => {
-        e.preventDefault();
-        if (!form.elements.message.value.trim()) {
-          status.textContent = "Please write a message.";
-          form.elements.message.focus();
-          return;
-        }
-        button.disabled = true;
-        status.textContent = "Sending…";
-        try {
-          const r = await fetch(form.action, {
-            method: "POST",
-            body: new FormData(form),
-            headers: { Accept: "application/json" },
-            signal: AbortSignal.timeout(15000),
-          });
-          if (!r.ok) throw Error();
-          status.textContent = "Thank you! Your message was sent.";
-          form.reset();
-        } catch {
-          status.textContent =
-            "Delivery could not be confirmed. Please try again or use the email link below.";
-        } finally {
-          button.disabled = false;
-        }
-      };
-    </script>
   </body>
 </html>
