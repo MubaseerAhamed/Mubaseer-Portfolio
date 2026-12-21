@@ -1,4 +1,3 @@
-import { OAuthApp } from "@octokit/oauth-app";
 import { EncryptJWT, jwtDecrypt } from "jose";
 import { randomBytes, createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -8,7 +7,7 @@ const repo = "MubaseerAhamed/Mubaseer-Portfolio",
   origin = "https://mubaseer-portfolio.vercel.app";
 const random = () => randomBytes(32).toString("hex");
 const hash = (data) => createHash("sha256").update(data).digest();
-const owner = 194363063;
+export const owner = 194363063;
 const limits = new Map();
 function limit(key) {
   const now = Date.now();
@@ -18,7 +17,7 @@ function limit(key) {
   return ++v.n > 60;
 }
 const page = (body) =>
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio administration</title><link rel="stylesheet" href="/style.css"><main class="wrap">' +
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio administration</title><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><main class="wrap manager">' +
   body +
   "</main></html>";
 const fail = (code, message) => {
@@ -55,6 +54,7 @@ export async function thumbnail(data) {
 }
 async function github(token, path, body) {
   const r = await fetch("https://api.github.com/" + path, {
+    signal: AbortSignal.timeout(30000),
     headers: {
       Authorization: "Bearer " + token,
       "Content-Type": "application/json",
@@ -126,7 +126,11 @@ export async function publish(token, input) {
   }
   const result = await commit("main");
   if (result.data?.createCommitOnBranch)
-    return { message: "Committed to main. Deployment pending verification." };
+    return {
+      message: "GitHub Updated. Deployment Pending.",
+      digest: hash(bytes).toString("hex"),
+      sha: result.data.createCommitOnBranch.commit.oid,
+    };
   if (!/protect|ruleset|pull request/i.test(result.errors?.[0]?.message || ""))
     fail(409, "Commit refused. Check permissions and refresh before retrying.");
   const branch = "projects/" + random().slice(0, 12);
@@ -163,44 +167,29 @@ export function handler(local) {
       res.end();
     };
     try {
-      const base = local?.origin || origin;
+      const base = local.origin;
+      if (
+        (req.headers.origin && req.headers.origin !== base) ||
+        req.headers["sec-fetch-site"] === "cross-site"
+      )
+        return send(403, { message: "Invalid origin" });
       if (req.headers.host !== new URL(base).host)
         return send(401, { message: "Unauthorized host" });
       const url = new URL(req.url, base),
         params = url.searchParams,
         action = params.get("action");
-      const {
-        PORTFOLIO_CLIENT_ID: clientId,
-        PORTFOLIO_CLIENT_SECRET: clientSecret,
-        SESSION_SECRET,
-        PROJECT_TOKEN,
-      } = process.env;
-      if (
-        !local &&
-        (!clientId ||
-          !clientSecret ||
-          !PROJECT_TOKEN ||
-          !(SESSION_SECRET?.length >= 32) ||
-          process.env.VERCEL_ENV !== "production")
-      )
-        return send(
-          401,
-          '<h1>Owner access disabled</h1><a href="/">Return home</a>',
-          true,
-        );
-      if (limit(req.headers["x-real-ip"] || "localhost"))
+      if (limit("local"))
         return send(429, { message: "Try again in one minute." });
-      const key = hash(local?.secret || SESSION_SECRET);
-      const name = local ? "localPortfolio" : "__Host-portfolio";
+      const key = hash(local.secret);
+      const name = "localPortfolio";
       const cookie = (value) =>
         res.setHeader(
           "Set-Cookie",
           name +
             "=" +
             value +
-            "; HttpOnly; Path=/; SameSite=Lax; Max-Age=" +
-            (value ? 1800 : 0) +
-            (local ? "" : "; Secure"),
+            "; HttpOnly; Path=/; SameSite=Strict; Max-Age=" +
+            (value ? 1800 : 0),
         );
       const seal = async (payload, time = "30m") =>
         cookie(
@@ -221,65 +210,31 @@ export function handler(local) {
           )
         ).payload;
       } catch {}
-      const redirectUrl = base + "/admin?action=callback";
-      const app = local
-        ? null
-        : new OAuthApp({
-            clientId,
-            clientSecret,
-            redirectUrl,
-            allowSignup: false,
-          });
-      if (req.method === "GET" && action === "login" && app) {
-        const state = random();
-        await seal({ state }, "5m");
-        return redirect(
-          app.getWebFlowAuthorizationUrl({ state, scopes: [] }).url,
-        );
-      }
-      if (req.method === "GET" && action === "callback" && app) {
-        if (
-          !session?.state ||
-          params.get("state") !== session.state ||
-          !params.get("code")
-        )
-          return send(403, { message: "Invalid sign-in state" });
-        cookie("");
-        const { authentication } = await app.createToken({
-          code: params.get("code"),
-          redirectUrl,
-        });
-        if ((await github(authentication.token, "user")).id !== owner) {
-          await app.deleteToken({ token: authentication.token });
-          return send(403, { message: "Owner only" });
-        }
-        await seal({ token: authentication.token, csrf: random() });
-        return redirect("/admin");
-      }
       if (
-        local &&
         req.method === "POST" &&
         action === "login" &&
         req.headers.origin === base &&
-        req.body?.code === local.code &&
+        typeof req.body?.code === "string" &&
+        req.body.code.trim() === local.code &&
+        (!local.expires || Date.now() < local.expires) &&
         local.code
       ) {
         local.code = null;
+        if ((await github(await local.token(), "user")).id !== owner)
+          return send(403, { message: "Owner only" });
         local.id = random();
         await seal({ id: local.id, csrf: random() });
         return redirect("/admin");
       }
-      if (!session?.csrf || (local ? session.id !== local.id : !session.token))
+      if (!session?.csrf || session.id !== local.id)
         return send(
           401,
           "<h1>Owner sign-in</h1>" +
-            (local
-              ? '<form method="post" action="/admin?action=login"><label>One-time terminal code<input name="code" required></label><button>Sign in</button></form>'
-              : '<a class="btn" href="/admin?action=login">Sign in with GitHub</a>'),
+            '<form method="post" action="/admin?action=login"><label>One-time launcher code<input type="password" autocomplete="one-time-code" name="code" required></label><button>Sign in</button></form>',
           true,
         );
-      const token = local ? await local.token() : PROJECT_TOKEN;
-      if ((await github(local ? token : session.token, "user")).id !== owner)
+      const token = await local.token();
+      if ((await github(token, "user")).id !== owner)
         return send(403, { message: "Owner only" });
       if (req.method === "POST") {
         if (
@@ -290,8 +245,7 @@ export function handler(local) {
           return send(403, { message: "Invalid request" });
         if (action === "logout") {
           cookie("");
-          if (local) local.id = null;
-          else await app.deleteToken({ token: session.token });
+          local.id = null;
           return send(200, {});
         }
         if (action === "publish")
@@ -299,6 +253,34 @@ export function handler(local) {
       }
       if (req.method !== "GET")
         return send(405, { message: "Method not allowed" });
+      if (action === "live") {
+        const r = await fetch(origin + "/data/projects.json?v=" + Date.now(), {
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!r.ok) fail(502, "Could not verify live site.");
+        const text = await r.text();
+        const projects = validate(JSON.parse(text));
+
+        const current = await snapshot(token);
+        const matches =
+          JSON.stringify(projects) === JSON.stringify(current.projects);
+        const status = matches
+          ? await github(token, root + "commits/" + current.sha + "/status")
+          : null;
+        return send(200, {
+          projects,
+          digest: hash(text.replaceAll("\r\n", "\n")).toString("hex"),
+          sha: current.sha,
+          date:
+            status?.statuses?.find(
+              (s) => s.context === "Vercel" && s.state === "success",
+            )?.updated_at || null,
+        });
+      }
+      if (action === "styles") {
+        res.setHeader("Content-Type", "text/css");
+        return res.end(readFileSync("manage/editor.css"));
+      }
       if (action === "data")
         return send(200, { ...(await snapshot(token)), csrf: session.csrf });
       if (action === "editor") {
@@ -315,4 +297,3 @@ export function handler(local) {
     }
   };
 }
-export default handler();
