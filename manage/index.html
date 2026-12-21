@@ -1,0 +1,55 @@
+<div class="row">
+  <h1>Projects</h1>
+  <button id="logout">Log out</button>
+</div>
+<p id="status" role="status">Loading projects…</p>
+<div id="controls" hidden>
+  <div class="actions">
+    <button id="new">Add project</button
+    ><button id="publish" class="gold">Publish saved list</button
+    ><button id="discard">Discard draft</button>
+  </div>
+  <p>
+    Drafts stay in this tab until you publish, discard or log out. Publishing
+    submits the entire saved list to GitHub.
+  </p>
+  <div class="grid">
+    <div id="entries"></div>
+    <div>
+      <form id="edit" hidden>
+        <label>Project title<input name="title" type="text" required /></label
+        ><label>Category<input name="category" type="text" required /></label
+        ><label
+          >Summary<textarea rows="4" required name="summary"></textarea></label
+        ><label>Details<textarea rows="4" name="details"></textarea></label
+        ><label
+          >Technologies, separated by commas<input
+            name="stack"
+            type="text"
+            required /></label
+        ><label>Completion date<input name="date" type="date" /></label
+        ><label>Live demo URL<input name="live" type="url" /></label
+        ><label>GitHub URL<input name="source" type="url" /></label
+        ><label>Thumbnail description<input name="alt" type="text" /></label>
+        <label
+          >Thumbnail (2 MB maximum)<input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            id="upload"
+        /></label>
+        <label
+          ><input type="checkbox" name="featured" /> Feature this project
+          first</label
+        >
+        <div class="actions">
+          <button>Save draft</button
+          ><button type="button" id="preview">Preview</button
+          ><button type="button" id="cancel">Cancel</button>
+        </div>
+        <p role="alert" id="error"></p>
+      </form>
+      <div id="sample"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/admin?action=editor"></script>
